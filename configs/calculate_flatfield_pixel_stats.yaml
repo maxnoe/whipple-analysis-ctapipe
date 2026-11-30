@@ -1,0 +1,23 @@
+TableLoader:
+  dl1_parameters: false
+
+PixelStatisticsCalculatorTool:
+  input_column_name: image
+
+PixelStatisticsCalculator:
+  stats_aggregator_type: HistogramAggregator
+
+SizeChunking:
+  chunk_size: 5000
+  allow_undersized_tables: true
+
+HistogramAggregator:
+  axis_definition:
+    class_name: Regular
+    # 1 p.e. bins cover the observed range (~-6 to 402 p.e.) with margin.
+    bins: 510
+    start: -10
+    stop: 500
+    name: charge
+    underflow: true
+    overflow: true

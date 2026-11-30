@@ -1,11 +1,12 @@
 [project]
 authors = [{name = "Maximilian Linhoff", email = "maximilian.linhoff@posteo.de"}]
 name = "whipple-analysis-ctapipe"
-requires-python = ">= 3.11"
+requires-python = ">= 3.12"
 version = "0.1.0"
 dependencies = [
   "ctapipe-io-whipple @ git+https://github.com/maxnoe/ctapipe_io_whipple@main",
   "ctapipe @ git+https://github.com/cta-observatory/ctapipe@main",
+  "hist>=2.12.1",
 ]
 
 [tool.pixi.workspace]
@@ -15,6 +16,7 @@ platforms = ["linux-64", "osx-arm64"]
 [tool.pixi.tasks]
 
 [tool.pixi.dependencies]
+hist = ">=2.9,<3"
 # ctapipe-base = "==0.33.0"
 pyirf = "==0.15.0"
 jupyter = ">=1.1.1,<2"
